@@ -17,35 +17,21 @@ private:
     int capacity;
 
 public:
-    Area();
     Area(string, int);
-    Area(string, SplayTree<Corral>, int);
 
-    string getName();
-    int getCapacity();
+    string getNombre();
     string getInfo();
-    vector<Corral> getCorralesVector();
+    vector<Corral> corralesAVector();
 
-    bool addCorral(const Corral&);
-    Corral findCorral(string);
-    bool removeCorral(string);
-
-    bool operator==(const Area& other) const;
+    bool agregarCorral(const Corral&);
+    Corral buscarCorral(string);
+    bool eliminarCorral(string);
 };
-
-Area::Area() : name(""), capacity(0) {}
 
 Area::Area(string _name, int _cap) : name(_name), capacity(_cap) {}
 
-Area::Area(string _name, SplayTree<Corral> _corr, int _cap)
-    : name(_name), corrales(_corr), capacity(_cap) {}
-
-string Area::getName(){ 
+string Area::getNombre(){ 
     return name; 
-}
-
-int Area::getCapacity(){ 
-    return capacity; 
 }
 
 string Area::getInfo(){
@@ -56,13 +42,13 @@ string Area::getInfo(){
     return aux.str();
 }
 
-vector<Corral> Area::getCorralesVector(){
+vector<Corral> Area::corralesAVector(){
     vector<Corral> out;
     corrales.toVector(out);
     return out;
 }
 
-bool Area::addCorral(const Corral& c) {
+bool Area::agregarCorral(const Corral& c) {
     if (corrales.size() >= capacity) {
         return false;
     }
@@ -70,7 +56,7 @@ bool Area::addCorral(const Corral& c) {
     return true;
 }
 
-Corral Area::findCorral(string _id) {
+Corral Area::buscarCorral(string _id) {
     Corral dummy(_id, "", 0, 0, 0.0f, 0);
     if (corrales.find(dummy)) {
         return corrales.getRootNode();
@@ -78,17 +64,13 @@ Corral Area::findCorral(string _id) {
     return Corral();
 }
 
-bool Area::removeCorral(string _id) {
+bool Area::eliminarCorral(string _id) {
     Corral dummy(_id, "", 0, 0, 0.0f, 0);
     if (corrales.find(dummy)) {
         corrales.remove(dummy);
         return true;
     }
     return false;
-}
-
-bool Area::operator==(const Area& other) const {
-    return name == other.name;
 }
 
 #endif
