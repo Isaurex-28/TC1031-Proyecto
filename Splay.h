@@ -26,8 +26,6 @@ public:
     Node<T>* remove(T);
     void removeChilds();
     void inorder(std::stringstream&) const;
-    void print_tree(std::stringstream&) const;
-    void preorder(std::stringstream&) const;
     void toVector(std::vector<T>&) const;
     Node<T>* splay(Node<T>*, Node<T>*);
 
@@ -255,36 +253,6 @@ void Node<T>::inorder(std::stringstream &aux) const {
 }
 
 template <class T>
-void Node<T>::print_tree(std::stringstream &aux) const {
-    if (parent != 0) {
-        aux << "\n node " << value;
-        aux << " parent " << parent->value;
-    } else
-        aux << "\n root " << value;
-    if (left != 0)
-        aux << " left " << left->value;
-    if (right != 0)
-        aux << " right " << right->value;
-    aux << "\n";
-
-    if (left != 0) left->print_tree(aux);
-    if (right != 0) right->print_tree(aux);
-}
-
-template <class T>
-void Node<T>::preorder(std::stringstream &aux) const {
-    aux << value;
-    if (left != 0) {
-        aux << " ";
-        left->preorder(aux);
-    }
-    if (right != 0) {
-        aux << " ";
-        right->preorder(aux);
-    }
-}
-
-template <class T>
 void Node<T>::toVector(std::vector<T> &out) const {
     if (left != 0) left->toVector(out);
     out.push_back(value);
@@ -324,8 +292,6 @@ public:
     void removeAll();
     void toVector(std::vector<T>&) const;
     std::string inorder() const;
-    std::string print_tree() const;
-    std::string preorder() const;
 };
 
 template <class T>
@@ -435,28 +401,6 @@ std::string SplayTree<T>::inorder() const {
     if (!empty()) {
         root->inorder(aux);
     }
-    return aux.str();
-}
-
-template <class T>
-std::string SplayTree<T>::print_tree() const {
-    std::stringstream aux;
-    aux << "\n ================================ ";
-    if (!empty()) {
-        root->print_tree(aux);
-    }
-    aux << " ================================ \n";
-    return aux.str();
-}
-
-template <class T>
-std::string SplayTree<T>::preorder() const {
-    std::stringstream aux;
-    aux << "[";
-    if (!empty()) {
-        root->preorder(aux);
-    }
-    aux << "]";
     return aux.str();
 }
 
