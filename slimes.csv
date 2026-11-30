@@ -6,37 +6,29 @@ El Rancho,C04,Pink,12,20,7.5,1
 El Rancho,C05,Phosphor,8,15,15.0,2
 El Rancho,C06,Tabby,14,20,18.0,2
 El Rancho,C07,Rock,11,15,22.0,2
-El Rancho,C08,Honey,9,15,45.0,3
 La Gruta,C09,Rock,10,15,22.0,2
 La Gruta,C10,Rad,9,12,35.5,3
 La Gruta,C11,Phosphor,14,15,15.0,2
 La Gruta,C12,Crystal,7,10,58.0,4
-La Gruta,C13,Boom,8,12,40.0,3
 El Malezal,C14,Honey,6,12,45.0,3
 El Malezal,C15,Boom,7,12,40.0,3
 El Malezal,C16,Hunter,6,10,50.0,3
-El Malezal,C17,Tangle,5,10,75.0,4
 Los Muelles,C18,Puddle,4,6,30.0,1
 Los Muelles,C19,Puddle,5,6,30.0,1
 Los Muelles,C20,Pink,16,20,7.5,1
-Los Muelles,C21,Tabby,12,20,18.0,2
 El Lab,C22,Crystal,5,10,58.0,4
 El Lab,C23,Quantum,4,10,62.5,4
 El Lab,C24,Fire,4,6,70.0,1
 El Lab,C25,Rad,10,12,35.5,3
-El Lab,C26,Boom,9,12,40.0,3
-El Retiro de Ogden,C27,Saber,6,10,68.0,4
-El Retiro de Ogden,C28,Honey,10,12,45.0,3
-El Retiro de Ogden,C29,Tangle,7,10,75.0,4
-El Retiro de Ogden,C30,Hunter,8,10,50.0,3
-El Retiro de Ogden,C31,Mosaic,5,10,75.0,4
-El Retiro de Ogden,C32,Dervish,6,10,75.0,4
-La Mansión de Mochi,C33,Puddle,6,6,30.0,1
-La Mansión de Mochi,C34,Mosaic,6,10,75.0,4
-La Mansión de Mochi,C35,Dervish,7,10,75.0,4
-La Mansión de Mochi,C36,Quantum,6,10,62.5,4
-La Mansión de Mochi,C37,Crystal,8,10,58.0,4
-El Taller de Viktor,C38,Quantum,8,10,62.5,4
-El Taller de Viktor,C39,Phosphor,12,15,15.0,2
-El Taller de Viktor,C40,Fire,5,6,70.0,1
-El Taller de Viktor,C41,Mosaic,7,10,75.0,4
+Retiro de Ogden,C27,Saber,6,10,68.0,4
+Retiro de Ogden,C28,Honey,10,12,45.0,3
+Retiro de Ogden,C29,Tangle,7,10,75.0,4
+Retiro de Ogden,C30,Hunter,8,10,50.0,3
+Retiro de Ogden,C31,Mosaic,5,10,75.0,4
+Mansion de Mochi,C33,Puddle,6,6,30.0,1
+Mansion de Mochi,C34,Mosaic,6,10,75.0,4
+Mansion de Mochi,C35,Dervish,7,10,75.0,4
+Mansion de Mochi,C36,Quantum,6,10,62.5,4
+Taller de Viktor,C38,Quantum,8,10,62.5,4
+Taller de Viktor,C39,Phosphor,12,15,15.0,2
+Taller de Viktor,C40,Fire,5,6,70.0,1
