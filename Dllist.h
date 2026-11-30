@@ -126,7 +126,7 @@ private:
 
 template <class T>
 DListIterator<T>::DListIterator(DList<T> *aList) : theList(aList) {
-    inicio();
+    begin();
 }
 
 template <class T>
