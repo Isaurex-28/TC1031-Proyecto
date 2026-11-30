@@ -7,168 +7,270 @@
 
 using namespace std;
 
-int main() {
-    DList<Area> rancho = LoadRancho("slimes.csv");
+void crearRancho(DList<Area>& areas){
+    areas.vaciarAreas();
+    for(int i = 0; i < totalAreas; i++){
+        areas.agregarArea(Area(nombres[i], capacidades[i]));
+    }
+}
+
+void verAreas(DList<Area>& rancho){
+
+    if(rancho.estaVacia()){
+        cout << endl << "No hay datos" << endl;
+        return;
+    }
+
+    cout << endl;
+    DListIterator<Area> itr(&rancho);
+    for(itr.begin(); !itr.end(); ++itr){
+        cout << itr().getInfo() << endl;
+    }
+}
+
+void ordenarCorrales(DList<Area>& rancho){
+    vector<Corral> todos;
+
+    DListIterator<Area> itr(&rancho);
+    for(itr.begin(); !itr.end(); ++itr){
+        vector<Corral> temp = itr().corralesAVector();
+        for(unsigned int i = 0; i < temp.size(); i++){
+        todos.push_back(temp[i]);
+        }
+    }
+
+    if(todos.empty()){
+        cout << endl << "No hay corrales para ordenar" << endl;
+        return;
+    }
+
+    int criterio;
+
+    cout << endl << "Ordenar corrales por:" << endl;
+    cout << "1.- Valor total de Plorts" << endl;
+    cout << "2.- Comida total necesaria" << endl;
+    cout << "3.- Cantidad de Slimes" << endl;
+    cout << "Escribe el numero: "; cin >> criterio; cin.ignore();
+
+    if(criterio < 1 || criterio > 3){
+        cout << endl << "Criterio no valido" << endl;
+        return;
+    }
+
+    vector<Corral> ordenados = mergeSort(todos, criterio);
+    cout << endl << "--- Corrales Ordenados ---" << endl;
+    for(unsigned int i = 0; i < ordenados.size(); i++){
+        cout << ordenados[i].getInfo();
+    }
+}
+
+void buscarCorral(DList<Area>& rancho){
+    string id;
+    bool encontrado = false;
+
+    cout << endl << "Que corral deseas buscar?" << endl;
+    cout << "ID (ej. C04): "; getline(cin, id);
+
+    DListIterator<Area> itr(&rancho);
+    for(itr.begin(); !itr.end() && !encontrado; ++itr){
+        Corral res = itr().buscarCorral(id);
+        if(res.getID() != ""){
+            cout << endl << "Encontrado en [" << itr().getNombre() << "]:" << endl;
+            cout << res.getInfo();
+            encontrado = true;
+        }
+    }
+
+    if(!encontrado){
+        cout << endl << "No existe ningun corral con el ID " << id << endl;
+    }
+}
+void agregarCorral(DList<Area>& rancho){
+    int opcion;
+    string id;
+    string tip;
+    int can;
+    int cap;
+    float pri;
+    int com;
+
+    cout << endl << "Areas disponibles:" << endl;
+    int num = 1;
+    DListIterator<Area> lista(&rancho);
+    for(lista.begin(); !lista.end(); ++lista){
+        cout << num << ".- " << lista().getNombre() << endl;
+        num++;
+    }
+
+    cout << endl << "Numero del Area: ";
+    if(!(cin >> opcion)){
+        cin.clear();
+        opcion = 0;
+    }
+    cin.ignore();
+
+    if(opcion < 1 || opcion > totalAreas){
+        cout << endl << "Area no valida" << endl;
+        return;
+    }
+
+    cout << "ID del Corral (ej. C11): "; getline(cin, id);
+
+    if(id.empty() || existeCorral(rancho, id)){
+        cout << endl << "El ID esta vacio o ya existe un corral con ese ID" << endl;
+        return;
+    }
+
+    cout << "Tipo de Slime: "; getline(cin, tip);
+    cout << "Cantidad de Slimes: "; cin >> can;
+    cout << "Capacidad del Corral: "; cin >> cap;
+    cout << "Valor del Plort: $"; cin >> pri;
+    cout << "Comida por Slime: "; cin >> com;
+    cin.ignore();
+
+    Corral nuevo(id, tip, can, cap, pri, com);
+    int pos = 1;
+    bool agregado = false;
+
+    DListIterator<Area> itr(&rancho);
+    for(itr.begin(); !itr.end() && !agregado; ++itr){
+        if(pos == opcion){
+            agregado = true;
+            if(itr().agregarCorral(nuevo)){
+                cout << endl << "Corral agregado a " << itr().getNombre() << endl;
+            }
+            else{
+                cout << endl << "El area esta llena" << endl;
+            }
+        }
+        pos++;
+    }
+}
+
+void eliminarCorral(DList<Area>& rancho){
+    string id;
+    bool eliminado = false;
+
+    cout << endl << "Que corral deseas eliminar?" << endl;
+    cout << "ID: "; getline(cin, id);
+
+    DListIterator<Area> itr(&rancho);
+    for(itr.begin(); !itr.end() && !eliminado; ++itr){
+        if(itr().eliminarCorral(id)){
+            cout << endl << "Corral " << id << " eliminado de "
+                 << itr().getNombre() << endl;
+            eliminado = true;
+        }
+    }
+
+    if(!eliminado){
+        cout << endl << "No se encontro el corral " << id << endl;
+    }
+}
+
+void guardarRancho(DList<Area>& rancho){
+    string archivo;
+
+    cout << endl << "Nombre del archivo para guardar (ej. slimes_guardado.csv): ";
+    getline(cin, archivo);
+    SaveRancho(rancho, archivo);
+}
+
+void menuRancho(DList<Area>& rancho){
+    int op;
     bool menu = true;
 
-    while (menu) {
-        int op;
-        cout << "\n===== SLIME RANCHER MANAGER =====\n";
-        cout << "1- Ver areas y corrales\n";
-        cout << "2- Ordenar corrales\n";
-        cout << "3- Buscar corral\n";
-        cout << "4- Agregar nuevo corral\n";
-        cout << "5- Eliminar corral\n";
-        cout << "6- Guardar rancho en archivo\n";
-        cout << "7- Salir\n";
+    while(menu){
+        cout << endl << "===== SLIME RANCHER MANAGER =====" << endl;
+        cout << "1.- Ver areas y corrales" << endl;
+        cout << "2.- Ordenar corrales" << endl;
+        cout << "3.- Buscar corral" << endl;
+        cout << "4.- Agregar nuevo corral" << endl;
+        cout << "5.- Eliminar corral" << endl;
+        cout << "6.- Guardar rancho en archivo" << endl;
+        cout << "7.- Salir" << endl;
         cout << "Escribe el numero: ";
-        cin >> op;
+        if(!(cin >> op)){
+            cin.clear();
+            op = 0;
+        }
+        cin.ignore();
 
-        switch (op) {
-            case 1: {
-                if (rancho.empty()) {
-                    cout << "\nNo hay datos\n";
-                } else {
-                    cout << "\n";
-                    DListIterator<Area> itr(&rancho);
-                    for (itr.begin(); !itr.end(); ++itr) {
-                        cout << itr().getInfo() << "\n";
-                    }
-                }
+        switch(op){
+            case 1:{
+                verAreas(rancho);
                 break;
             }
-            case 2: {
-                vector<Corral> todos;
-                DListIterator<Area> itr(&rancho);
-                for (itr.begin(); !itr.end(); ++itr) {
-                    vector<Corral> temp = itr().getCorralesVector();
-                    todos.insert(todos.end(), temp.begin(), temp.end());
-                }
-
-                if (todos.empty()) {
-                    cout << "\nNo hay corrales para ordenar.\n";
-                    break;
-                }
-
-                int criterio;
-                cout << "\nOrdenar corrales por:\n";
-                cout << "1- Valor total de Plorts\n";
-                cout << "2- Comida total necesaria\n";
-                cout << "3- Cantidad de Slimes\n";
-                cout << "Elige una opcion: ";
-                cin >> criterio;
-
-                if (criterio < 1 || criterio > 3) {
-                    cout << "Criterio invalido.\n";
-                    break;
-                }
-
-                vector<Corral> ordenados = mergeSort(todos, criterio);
-                cout << "\n--- Corrales Ordenados ---\n";
-                for (size_t i = 0; i < ordenados.size(); i++) {
-                    cout << ordenados[i].getInfo();
-                }
+            case 2:{
+                ordenarCorrales(rancho);
                 break;
             }
-            case 3: {
-                string searchID;
-                cout << "Ingresa el ID del corral a buscar (ej. C04): ";
-                cin >> searchID;
-
-                bool encontrado = false;
-                DListIterator<Area> itr(&rancho);
-                for (itr.begin(); !itr.end(); ++itr) {
-                    Corral res = itr().findCorral(searchID);
-                    if (res.getID() != "") {
-                        cout << "\nEncontrado en [" << itr().getName() << "]:\n"
-                             << res.getInfo();
-                        encontrado = true;
-                        break;
-                    }
-                }
-                if (!encontrado) {
-                    cout << "\nNo existe ningun corral con el ID " << searchID << ".\n";
-                }
+            case 3:{
+                buscarCorral(rancho);
                 break;
             }
-            case 4: {
-                string areaName, id, type;
-                int quan, cap, food;
-                float plort;
-
-                cin.ignore(numeric_limits<streamsize>::max(), '\n');
-                cout << "Nombre del Area (ej. The Ranch): ";
-                getline(cin, areaName);
-                cout << "ID del Corral (ej. C11): ";
-                getline(cin, id);
-                cout << "Tipo de Slime: ";
-                getline(cin, type);
-                cout << "Cantidad de Slimes: ";
-                cin >> quan;
-                cout << "Capacidad del Corral: ";
-                cin >> cap;
-                cout << "Valor del Plort ($): ";
-                cin >> plort;
-                cout << "Comida por Slime: ";
-                cin >> food;
-
-                Corral nuevo(id, type, quan, cap, plort, food);
-                bool encontrado = false;
-                DListIterator<Area> itr(&rancho);
-                for (itr.begin(); !itr.end(); ++itr) {
-                    if (itr().getName() == areaName) {
-                        if (itr().addCorral(nuevo)) {
-                            cout << "Corral agregado a " << areaName << ".\n";
-                        } else {
-                            cout << "El area esta llena.\n";
-                        }
-                        encontrado = true;
-                        break;
-                    }
-                }
-                if (!encontrado) {
-                    Area nuevaArea(areaName, getDefaultAreaCapacity(areaName));
-                    nuevaArea.addCorral(nuevo);
-                    rancho.add(nuevaArea);
-                    cout << "Area creada y corral agregado.\n";
-                }
+            case 4:{
+                agregarCorral(rancho);
                 break;
             }
-            case 5: {
-                string delID;
-                cout << "Ingresa el ID del corral a eliminar: ";
-                cin >> delID;
-
-                bool eliminado = false;
-                DListIterator<Area> itr(&rancho);
-                for (itr.begin(); !itr.end(); ++itr) {
-                    if (itr().removeCorral(delID)) {
-                        cout << "Corral " << delID << " eliminado de "
-                             << itr().getName() << ".\n";
-                        eliminado = true;
-                        break;
-                    }
-                }
-                if (!eliminado) {
-                    cout << "No se encontro el corral " << delID << ".\n";
-                }
+            case 5:{
+                eliminarCorral(rancho);
                 break;
             }
-            case 6: {
-                string archivoSalida;
-                cout << "Nombre del archivo para guardar (ej. slimes_guardado.csv): ";
-                cin >> archivoSalida;
-                SaveRancho(rancho, archivoSalida);
+            case 6:{
+                guardarRancho(rancho);
                 break;
             }
-            case 7: {
+            case 7:{
                 menu = false;
                 break;
             }
-            default: {
-                cout << "Opcion invalida.\n";
+            default:
+                cout << "Opcion no valida" << endl;
+        }
+    }
+}
+
+int main(){
+    DList<Area> rancho;
+
+    bool menu = true;
+    while(menu){
+        int inicio;
+        cout << endl << "==== BIENVENIDO ====" << endl;
+        cout << "1.- Crear Rancho" << endl;
+        cout << "2.- Cargar Rancho (archivo .csv)" << endl;
+        cout << "3.- Salir" << endl;
+        cout << "Escribe el numero: ";
+        if(!(cin >> inicio)){
+            cin.clear();
+            inicio = 0;
+        }
+        cin.ignore();
+
+        switch(inicio){
+            case 1:{
+                crearRancho(rancho);
+                menuRancho(rancho);
+                menu = false;
                 break;
             }
+            case 2:{
+                string archivo;
+                cout << endl << "Nombre del archivo (incluye .csv): ";
+                getline(cin, archivo);
+                if(LoadRancho(archivo, rancho)){
+                    menuRancho(rancho);
+                    menu = false;
+                }
+                break;
+            }
+            case 3:{
+                menu = false;
+                break;
+            }
+            default:
+                cout << "Opcion no valida" << endl;
         }
     }
     return 0;
