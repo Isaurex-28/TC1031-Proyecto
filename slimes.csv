@@ -1,11 +1,11 @@
 Area,CorralID,TipoSlime,Cantidad,Capacidad,ValorPlort,ComidaPorSlime
-The Ranch,C01,Pink,12,20,7.5,1
-The Ranch,C02,Phosphor,8,15,15.0,2
-The Ranch,C03,Tabby,14,20,18.0,2
-The Grotto,C04,Rock,10,15,22.0,2
-The Grotto,C05,Rad,9,12,35.5,3
-The Overgrowth,C06,Honey,6,12,45.0,3
-The Overgrowth,C07,Boom,7,12,40.0,3
-The Lab,C08,Crystal,5,10,58.0,4
-The Lab,C09,Quantum,4,10,62.5,4
-The Docks,C10,Puddle,4,6,30.0,1
+El Rancho,C01,Pink,12,20,7.5,1
+El Rancho,C02,Phosphor,8,15,15.0,2
+El Rancho,C03,Tabby,14,20,18.0,2
+La Gruta,C04,Rock,10,15,22.0,2
+La Gruta,C05,Rad,9,12,35.5,3
+El Malezal,C06,Honey,6,12,45.0,3
+El Malezal,C07,Boom,7,12,40.0,3
+El Lab,C08,Crystal,5,10,58.0,4
+El Lab,C09,Quantum,4,10,62.5,4
+Los Muelles,C10,Puddle,4,6,30.0,1
