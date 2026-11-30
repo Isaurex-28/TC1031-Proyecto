@@ -70,7 +70,7 @@ Como los ID's de los corrales generalmente se van creando en orden, un BST podr√
 
 #### Lista doblemente ligada de √°reas (Dllist.h)
 
-* `agregarArea`: O(1) Utiliza el apuntador tail para siempre insertar al final de la lstia.
+* `agregarArea`: O(1) Utiliza el apuntador tail para siempre insertar al final de la lista.
 * `estaVacia`: O(1) Ya que solo revisa `head` y `tail`.
 * `begin`, `end`y `operador ++`: O(1) √önicamente se va moviendo un apuntador paso por paso
 * Recorrer la lista: O(n) Recorre cada √°rea una vez 
@@ -81,8 +81,8 @@ Como los ID's de los corrales generalmente se van creando en orden, un BST podr√
 * `add`:  O(log n), O(n) en el peor donde se tenga que recorrer todo el arbol, crea un nuevo nodo.
 * `find`: O(log n), O(n) en el peor caso donde se recorre el arbol completo.
 * `remove`: O(log n), O(n) si recorre el arbol completo, reemplaza el nodo con su sucesor. 
-| `size` O(n) es necesario que recorra el arbol completo para contar los nodos.
-| `toVector` y `inorder` O(n) recorre el arbol en orden.
+* `size` O(n) es necesario que recorra el arbol completo para contar los nodos.
+* `toVector` y `inorder` O(n) recorre el arbol en orden.
 
 #### Ordenamiento de corrales (Sort.h)
 
