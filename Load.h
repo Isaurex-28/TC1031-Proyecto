@@ -119,7 +119,6 @@ bool LoadRancho(const string& ruta, DList<Area>& areas) {
 
     file.close();
 
-    // Verificacion 3: que existan las 8 areas, aunque el archivo no trajera corrales de alguna
     for (int i = 0; i < totalAreas; i++) {
         if (!existeArea(areas, nombres[i])) {
             areas.agregarArea(Area(nombres[i], capacidades[i]));
