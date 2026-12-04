@@ -89,6 +89,21 @@ Como los ID's de los corrales generalmente se van creando en orden, un BST podr�
 MergeSort tiene una complejidad de tiempo de O(n log(n)) en su mejor, peor y caso promedio.
 Al dividir las comparaciones puede reordenar los nodos en un solo paso, sin la necesidad de hacer swaps.
 
+### Complejidad final del programa
+La función que tiene una mayor complejidad es LoadRancho en `Load.h` con una complejidad de $O(N(A*C+A)+A^2)$ en su peor caso.
+Dónde:
+* N es el número de lineas del archivo .csv
+* A es el número de áreas (aunque en este proyecto son máximo 8)
+* C es el número de corrales que tiene cada área
+
+La función recorre todas las líneas del códgo (N) y por cada línea realiza los siguientes análisis
+* `capacidadArea` que recorre todas las áreas permitidas para obtener sus capacidades (A)
+* `existeCorral` que recorre el Splay  a través de `buscarCorral` de cada una de las áreas para determinar si ya existen corrales con el ID proporcionado (A*C)
+* `existeArea` recorre la lista de areas para verificar si alguna de ellas ya fue insertada y si no, la inserta con `agregarArea` (A) 
+* Para insertar los corrales recorre una vez más la lista de áreas para determinar el splay al que pertenece (A)
+
+Por último se realiza una verificación para agregar las áreas que pudieron haber faltado desde el .csv
+* Se recorren las áreas una primera vez y se compara nuevamente recorriendo las áreas para saber si el área en cuestión ya fue agregada ($A^2$)
 
 ## SICT0303B: Implementa acciones científicas
 
@@ -103,3 +118,8 @@ El rancho se carga desde un archivo .csv elegido por el usuario al iniciar el pr
 ### Implementa mecanismos de escritura de archivos correctos y útiles dentro de un programa
 
 El rancho completo, con las modificaciones que se hayan hecho, se guarda en un archivo .csv con el mismo formato que se lee, mediante `SaveRancho` en Load.h. Así el archivo guardado se puede volver a cargar después y no hay que recapturar los corrales cada vez que se corre el programa.
+
+## Referencias
+* Para la lectura y escritura de archivos:  https://www.w3schools.com/cpp/ref_fstream_fstream.asp
+* Para alguna excepciones (try/catch): https://www.w3schools.com/cpp/cpp_exceptions.asp
+* Para la verificación desde las líneas: https://www.geeksforgeeks.org/cpp/stdstoi-function-in-cpp/
